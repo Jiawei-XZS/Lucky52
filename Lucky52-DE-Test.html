@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lucky 52 – Testversion</title>
+<style>
+:root{
+  --bg1:#f6f0ff;
+  --bg2:#fdf8ff;
+  --ink:#2f2550;
+  --muted:#746c92;
+  --line:#e5daf8;
+  --card:#ffffffee;
+  --purple:#7a5af8;
+  --purple-2:#5b43d6;
+  --pink:#f4cfe8;
+  --yellow:#f7df97;
+  --mint:#cceedd;
+  --shadow:0 18px 42px rgba(76,57,133,.12);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at top left, #fff7c9 0, transparent 22%),
+    radial-gradient(circle at top right, #f8d8ec 0, transparent 24%),
+    linear-gradient(180deg,var(--bg1),var(--bg2));
+}
+main{max-width:480px;margin:0 auto;padding:24px 16px 40px}
+.header{
+  text-align:center;padding:6px 6px 14px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:999px;background:#ffffffc9;border:1px solid #eee3ff;color:#655b85;font-size:13px;font-weight:700;
+  box-shadow:0 10px 26px rgba(98,73,163,.08);
+}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 8px}
+.sparkle{
+  width:42px;height:42px;border-radius:14px;
+  background:linear-gradient(135deg,#fff7be,#f7d4ea 55%,#e2d4ff);
+  display:grid;place-items:center;font-size:20px;box-shadow:var(--shadow)
+}
+h1{margin:0;font-size:36px;line-height:1.08;letter-spacing:-.02em}
+.sub{margin:10px auto 0;max-width:320px;color:var(--muted);font-size:17px}
+.card{
+  background:var(--card);backdrop-filter:blur(12px);
+  border:1px solid #f0e7ff;border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:18px 16px;margin-top:16px;
+}
+.card h2{font-size:21px;margin:4px 0 8px}
+.section-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.section-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f1e8ff,#fff);border:1px solid var(--line);color:var(--purple-2)}
+.section-icon svg{width:22px;height:22px}
+.meta{font-size:13px;color:var(--muted);font-weight:700}
+.status{
+  padding:12px 14px;border-radius:16px;background:#f8f4ff;border:1px solid #ede5ff;color:#5c5380;font-size:14px;margin:12px 0 14px;
+}
+label{display:block;font-size:14px;color:#5f557f;font-weight:700;margin-bottom:8px}
+select{
+  width:100%;appearance:none;-webkit-appearance:none;font:inherit;color:var(--ink);
+  background:#fff;border:1.5px solid #dacdf7;border-radius:18px;padding:15px 44px 15px 15px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.select-wrap{position:relative}
+.select-wrap:after{content:'⌄';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:#6d61a4;pointer-events:none}
+.actions{display:grid;gap:10px;margin-top:12px}
+button{
+  appearance:none;border:0;border-radius:18px;padding:15px 16px;cursor:pointer;width:100%;font:inherit;font-weight:800;
+  transition:transform .12s ease,opacity .2s ease,box-shadow .2s ease;background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;
+  box-shadow:0 12px 26px rgba(99,73,173,.22);
+}
+button.secondary{background:#f2ebff;color:#5c42cf;box-shadow:none}
+button.ghost{background:#fff;color:#5c42cf;border:1px solid #e5daf8;box-shadow:none}
+button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+button:not(:disabled):active{transform:scale(.99)}
+.wheel-wrap{display:grid;place-items:center;padding:10px 0 4px}
+.wheelbox{position:relative;width:min(320px,100%);aspect-ratio:1}
+.pointer{position:absolute;z-index:3;left:50%;top:-4px;transform:translateX(-50%)}
+.pointer svg{width:30px;height:42px;filter:drop-shadow(0 6px 10px rgba(90,71,152,.2))}
+.wheel{
+  position:absolute;inset:10px;border-radius:50%;
+  background:conic-gradient(from -90deg,var(--pink) 0 120deg,var(--yellow) 120deg 240deg,var(--mint) 240deg 360deg);
+  border:10px solid #fff;box-shadow:0 0 0 2px #d9cbfb, 0 18px 40px rgba(82,60,144,.16);
+  transition:transform 2.9s cubic-bezier(.16,.8,.14,1);
+  overflow:hidden;
+}
+.wheel::after{content:'';position:absolute;inset:14px;border-radius:50%;border:2px dashed rgba(122,90,248,.24)}
+.slice-label{position:absolute;left:50%;top:50%;transform-origin:center center;text-align:center;color:#443465;font-weight:900}
+.slice-label .gift{
+  width:40px;height:40px;margin:0 auto 6px;border-radius:12px;
+  background:linear-gradient(180deg,#ffb44a,#ff8f3a);position:relative;box-shadow:0 6px 12px rgba(255,131,47,.24)
+}
+.slice-label .gift:before{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:8px;height:100%;background:#d94a68;border-radius:5px}
+.slice-label .gift:after{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:8px;background:#d94a68;border-radius:5px}
+.slice-label .bow{position:absolute;left:50%;top:-6px;transform:translateX(-50%);display:flex;gap:2px}
+.slice-label .bow span{display:block;width:10px;height:10px;background:#f16882;border-radius:10px 10px 0 10px}
+.slice-label .bow span:last-child{transform:scaleX(-1)}
+.slice-label strong{display:block;font-size:26px;line-height:1}
+.lab0{transform:translate(-50%,-50%) translateY(-98px)}
+.lab1{transform:translate(-50%,-50%) rotate(120deg) translateY(-98px) rotate(-120deg)}
+.lab2{transform:translate(-50%,-50%) rotate(240deg) translateY(-98px) rotate(-240deg)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#8b73ff,#6545de);border:6px solid #fff;box-shadow:0 8px 16px rgba(88,64,157,.18)}
+.rule{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 4px}
+.result{
+  min-height:58px;display:grid;place-items:center;text-align:center;padding:10px 14px;border-radius:18px;
+  background:#faf7ff;border:1px dashed #dccffd;color:#4a3a7c;font-size:20px;font-weight:900;margin:12px 0 0;
+}
+.progress-shell{padding:2px 0 8px}
+.progress-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+.progress{height:12px;background:#f1ebff;border-radius:999px;overflow:hidden;border:1px solid #ebe1ff}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#a88cff,#7250e6);border-radius:999px}
+details{border-top:1px solid #efe6ff;margin-top:14px;padding-top:14px}
+summary{cursor:pointer;font-weight:800;color:#4d4174}
+ul{padding-left:18px;margin:10px 0 0} li{margin:10px 0;color:#514572}
+.footer{font-size:12px;color:#857ca4;text-align:center;line-height:1.7;margin-top:14px}
+.note{font-size:12px;color:#887ea8;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:6px 10px;background:#f7f2ff;border:1px solid #ebe1ff;border-radius:999px;color:#6b618f;font-size:12px;font-weight:700}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <header class="header">
+    <div class="badge">Testversion · Nur zum Ausprobieren</div>
+    <div class="brand">
+      <div class="sparkle">✨</div>
+      <div>
+        <h1>LUCKY 52</h1>
+      </div>
+    </div>
+    <p class="sub">Kleine Challenges. Jede Woche eine Überraschung.</p>
+  </header>
+
+  <section class="card">
+    <div class="section-top">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+      <div>
+        <div class="meta" id="week">--</div>
+        <h2>Wochenaufgabe</h2>
+      </div>
+    </div>
+    <div class="status" id="status">Wird geladen …</div>
+    <label for="choice">Wähle deine Wochenaufgabe</label>
+    <div class="select-wrap">
+      <select id="choice">
+        <option value="0">An einem Tag dieser Woche mehr als 10.000 Schritte gehen</option>
+<option value="1">30 Minuten spazieren gehen und Musik hören</option>
+<option value="2">Einmal für die Familie Lebensmittel einkaufen</option>
+<option value="3">Meine kleine Schwester abholen</option>
+<option value="4">Diese Woche drei verschiedene Obstsorten essen</option>
+<option value="5">An drei Tagen hintereinander je 1 Liter Wasser trinken</option>
+<option value="6">Im Garten den Rasen mähen</option>
+<option value="7">Im Garten Laub zusammenkehren</option>
+<option value="8">Mein Zimmer gründlich aufräumen</option>
+<option value="9">Einen Kuchen für die Familie backen</option>
+<option value="10">Mit Mama und Papa spazieren gehen</option>
+<option value="11">3 Kilometer joggen</option>
+<option value="12">15 Minuten Workout mit Pamela machen</option>
+<option value="13">Mama einen vernünftigen Wunsch erfüllen</option>
+<option value="14">Papa einen vernünftigen Wunsch erfüllen</option>
+<option value="15">Meiner kleinen Schwester einen vernünftigen Wunsch erfüllen</option>
+<option value="16">Mit der Familie Karten spielen</option>
+<option value="17">Mit der Familie einen Film schauen</option>
+<option value="18">Ein Fenster putzen</option>
+<option value="19">Mama eine Minute lang umarmen</option>
+<option value="20">Papa eine Minute lang umarmen</option>
+<option value="21">Meine kleine Schwester eine Minute lang umarmen</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button class="secondary" id="swap">Zufällige Aufgabe</button>
+      <button id="done">Geschafft! Glücksrad freischalten</button>
+    </div>
+    <div class="note">Du entscheidest selbst. Aufgaben dürfen in anderen Wochen wiederholt werden.</div>
+  </section>
+
+  <section class="card">
+    <div class="section-top">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></div>
+      <div>
+        <div class="meta">Das geheime Glücksrad</div>
+        <h2>Dein Glücksmoment</h2>
+      </div>
+    </div>
+    <div class="wheel-wrap">
+      <div class="wheelbox">
+        <div class="pointer" aria-hidden="true">
+          <svg viewBox="0 0 30 42" fill="none"><path d="M15 40C15 40 28 18 28 9C28 4 22 1 15 1C8 1 2 4 2 9C2 18 15 40 15 40Z" fill="#6C4BEB"/><circle cx="15" cy="11" r="4" fill="#fff"/></svg>
+        </div>
+        <div class="wheel" id="wheel">
+          <div class="slice-label lab0"><div class="gift"><div class="bow"><span></span><span></span></div></div><strong>?</strong></div>
+          <div class="slice-label lab1"><div class="gift"><div class="bow"><span></span><span></span></div></div><strong>?</strong></div>
+          <div class="slice-label lab2"><div class="gift"><div class="bow"><span></span><span></span></div></div><strong>?</strong></div>
+          <div class="hub"></div>
+        </div>
+      </div>
+    </div>
+    <div class="rule" id="rule">Dein Gewinn bleibt bis zum Dreh geheim.</div>
+    <button id="spin">Glücksrad drehen</button>
+    <div class="result" id="result" aria-live="polite">Erledige zuerst deine Aufgabe.</div>
+  </section>
+
+  <section class="card">
+    <div class="section-top">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+      <div>
+        <div class="meta">Deine Glücksmomente</div>
+        <h2>Meine Gewinne</h2>
+      </div>
+    </div>
+    <div class="progress-shell">
+      <div class="progress-title"><span id="count">0 von 52 Glücksmomenten</span><span id="countSmall">0%</span></div>
+      <div class="progress"><i id="bar" style="width:0%"></i></div>
+    </div>
+    <div class="chips">
+      <span class="chip">Einmal pro Woche</span>
+      <span class="chip">Geheime Gewinne</span>
+      <span class="chip">Automatisch gespeichert</span>
+    </div>
+    <details>
+      <summary>Gewinnverlauf anzeigen</summary>
+      <ul id="history"></ul>
+    </details>
+    <div class="actions">
+      <button class="secondary hidden" id="redeem">Gewinn als abgeholt markieren</button>
+      <button class="ghost" id="resetTest">Test zurücksetzen</button>
+    </div>
+    <div class="note">Die Testversion kann zurückgesetzt werden. In der Jahresversion ist nur ein Dreh pro Woche möglich.</div>
+  </section>
+
+  <p class="footer">Deine Einträge bleiben in diesem Browser gespeichert. Verwende dasselbe Gerät und lösche die Browserdaten nicht.</p>
+</main>
+<script>
+const tasks = ["An einem Tag dieser Woche mehr als 10.000 Schritte gehen", "30 Minuten spazieren gehen und Musik hören", "Einmal für die Familie Lebensmittel einkaufen", "Meine kleine Schwester abholen", "Diese Woche drei verschiedene Obstsorten essen", "An drei Tagen hintereinander je 1 Liter Wasser trinken", "Im Garten den Rasen mähen", "Im Garten Laub zusammenkehren", "Mein Zimmer gründlich aufräumen", "Einen Kuchen für die Familie backen", "Mit Mama und Papa spazieren gehen", "3 Kilometer joggen", "15 Minuten Workout mit Pamela machen", "Mama einen vernünftigen Wunsch erfüllen", "Papa einen vernünftigen Wunsch erfüllen", "Meiner kleinen Schwester einen vernünftigen Wunsch erfüllen", "Mit der Familie Karten spielen", "Mit der Familie einen Film schauen", "Ein Fenster putzen", "Mama eine Minute lang umarmen", "Papa eine Minute lang umarmen", "Meine kleine Schwester eine Minute lang umarmen"];
+const $ = (id) => document.getElementById(id);
+const key = 'lucky2027-de-test';
+let db = {weeks: {}, cashWeeks: []};
+try {
+  const old = JSON.parse(localStorage.getItem(key) || 'null');
+  if (old && old.weeks && Array.isArray(old.cashWeeks)) db = old;
+} catch (e) {}
+
+const start = Date.UTC(2027,0,4);
+const end = Date.UTC(2027,11,31);
+const birthdayWeek = Math.floor((Date.UTC(2027,7,25)-start)/604800000)+1;
+const minCashWeeks = 5;
+const maxCashWeeks = 8;
+if (!Array.isArray(db.cashWeeks) || db.cashWeeks.length < minCashWeeks || db.cashWeeks.length > maxCashWeeks) {
+  const pool = Array.from({length:52}, (_,i)=>i+1).filter(w => w !== birthdayWeek);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const targetCashCount = 7;
+  db.cashWeeks = pool.slice(0, targetCashCount).sort((a,b)=>a-b);
+}
+
+const date = new Date(2027,0,4);
+const day = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+const active = day >= start && day <= end;
+const weekNo = Math.floor((day - start) / 604800000) + 1;
+let state = active ? (db.weeks[weekNo] || (db.weeks[weekNo] = {task:0, done:false})) : {task:0, done:false};
+let rotation = 0;
+let busy = false;
+let storageOK = true;
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(db));
+  } catch (e) {
+    storageOK = false;
+  }
+}
+
+function taskName(i) { return tasks[i] || tasks[0]; }
+function prizeText(p) { return p ? p.label : ''; }
+function specialPrize() {
+  if (!active) return null;
+  if (weekNo === birthdayWeek) return {type:'movie', label:'Zwei Kinokarten'};
+  if (state.task === 11) return {type:'double_tea', label:'Zwei Bubble Teas'};
+  return null;
+}
+function randomCashLabel() {
+  const amount = 5 + Math.floor(Math.random() * 6);
+  return 'Bargeld: €' + amount;
+}
+function pickPrize() {
+  const special = specialPrize();
+  if (special) return special;
+  if (db.cashWeeks.includes(weekNo)) return {type:'cash', label: randomCashLabel()};
+  return Math.random() < 0.55 ? {type:'tea', label:'Ein Bubble Tea'} : {type:'stick', label:'Eine Packung Stickado'};
+}
+
+function renderHistory() {
+  const wins = Object.entries(db.weeks).filter(([w,v]) => v.prize && !(busy && Number(w) === weekNo));
+  wins.sort((a,b) => Number(b[0]) - Number(a[0]));
+  $('history').replaceChildren();
+  if (!wins.length) {
+    const li = document.createElement('li');
+    li.textContent = 'Noch keine Gewinne';
+    $('history').appendChild(li);
+  } else {
+    for (const [wk, v] of wins) {
+      const li = document.createElement('li');
+      li.textContent = 'Woche ' + wk + ': ' + prizeText(v.prize) + ' ｜ ' + taskName(v.task) + (v.redeemed ? ' · abgeholt' : '');
+      $('history').appendChild(li);
+    }
+  }
+  $('count').textContent = '' + wins.length + ' von 52 Glücksmomenten';
+  const pct = Math.round(wins.length / 52 * 100);
+  $('countSmall').textContent = pct + '%';
+  $('bar').style.width = pct + '%';
+}
+
+function render() {
+  $('week').textContent = active ? ('2027 · Woche ' + weekNo + ' von 52') : (day < start ? 'Testmodus: Woche 1 des Jahres 2027.' : 'Das Spieljahr 2027 ist vorbei.');
+  $('choice').value = String(state.task || 0);
+  if (!storageOK) {
+    $('status').textContent = 'Dieser Browser kann keine Daten speichern. Drehen ist daher nicht möglich.';
+  } else if (!active) {
+    $('status').textContent = 'Testmodus: Woche 1 des Jahres 2027.';
+  } else if (state.prize) {
+    $('status').textContent = 'Diese Woche bereits gedreht' + (state.redeemed ? ' · Gewinn abgeholt' : ' · Gewinn noch offen');
+  } else if (state.done) {
+    $('status').textContent = 'Geschafft! Dein Glücksrad ist freigeschaltet.';
+  } else {
+    $('status').textContent = 'Wähle eine Aufgabe, die zu dir passt.';
+  }
+
+  $('rule').textContent = state.prize ? 'Diese Woche hast du schon gedreht.' : 'Dein Gewinn bleibt bis zum Dreh geheim.';
+  $('spin').disabled = !active || !state.done || !!state.prize || busy || !storageOK;
+  $('done').disabled = !active || !!state.done || busy;
+  $('swap').disabled = !!state.done || busy;
+  $('choice').disabled = !!state.done || busy;
+  $('redeem').classList.toggle('hidden', !state.prize || !!state.redeemed || busy);
+
+  if (busy) $('result').textContent = 'Dein Glück ist unterwegs …';
+  else if (state.prize) $('result').textContent = 'Dein Gewinn: ' + prizeText(state.prize);
+  else if (state.done) $('result').textContent = 'Alles bereit! Dreh das Glücksrad.';
+  else $('result').textContent = 'Erledige zuerst deine Aufgabe.';
+
+  renderHistory();
+}
+
+$('choice').addEventListener('change', () => {
+  state.task = Number($('choice').value);
+  if (active) save();
+  render();
+});
+$('swap').addEventListener('click', () => {
+  const current = Number($('choice').value || 0);
+  let next = Math.floor(Math.random() * tasks.length);
+  if (tasks.length > 1 && next === current) next = (next + 1) % tasks.length;
+  state.task = next;
+  if (active) save();
+  render();
+});
+$('done').addEventListener('click', () => {
+  if (!active || state.done) return;
+  state.done = true;
+  save();
+  render();
+});
+$('spin').addEventListener('click', () => {
+  if (busy || !active || !state.done || state.prize || !storageOK) return;
+  try {
+    const latest = JSON.parse(localStorage.getItem(key) || 'null');
+    if (latest?.weeks?.[weekNo]?.prize) {
+      location.reload();
+      return;
+    }
+  } catch(e) {}
+  busy = true;
+  const p = pickPrize();
+  state.prize = p;
+  save();
+  if (!storageOK) {
+    delete state.prize;
+    busy = false;
+    render();
+    return;
+  }
+  const bucket = (p.type === 'tea' || p.type === 'double_tea' || p.type === 'movie') ? 0 : (p.type === 'stick' ? 1 : 2);
+  rotation += 1620 + ((360 - bucket * 120 - (rotation % 360)) % 360 + 360) % 360;
+  $('wheel').style.transform = 'rotate(' + rotation + 'deg)';
+  $('result').textContent = 'Dein Glück ist unterwegs …';
+  render();
+  setTimeout(() => {
+    busy = false;
+    $('result').textContent = 'Herzlichen Glückwunsch! Dein Gewinn: ' + prizeText(p);
+    render();
+  }, 2950);
+});
+$('redeem').addEventListener('click', () => {
+  state.redeemed = true;
+  save();
+  render();
+});
+const resetBtn = $('resetTest');
+if (resetBtn) {
+  resetBtn.addEventListener('click', () => {
+    localStorage.removeItem(key);
+    location.reload();
+  });
+}
+window.addEventListener('storage', (e) => { if (e.key === key) location.reload(); });
+if (active) save();
+render();
+</script>
+</body>
+</html>
