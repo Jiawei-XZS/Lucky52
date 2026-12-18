@@ -1,2 +1,3 @@
-# Lucky52
-Lucky 52
+# Coco’s Lucky
+
+Eine kleine wöchentliche Glücks-Challenge für 2027.
